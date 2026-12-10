@@ -3,8 +3,9 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const stage = join(root, "build", "mcpb");
 const out = join(root, "build", "wanderlog-mcp.mcpb");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
