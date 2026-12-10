@@ -9,3 +9,4 @@ dist/
 evals/
 CLAUDE.md
 coverage/
+build/
