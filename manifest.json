@@ -1,0 +1,61 @@
+{
+  "manifest_version": "0.2",
+  "name": "wanderlog-mcp",
+  "display_name": "Wanderlog",
+  "version": "0.3.2",
+  "description": "View and edit your Wanderlog trips: places, notes, hotels, flights, checklists, budgets and more.",
+  "long_description": "Runs locally on your computer and talks to wanderlog.com with your own session cookie. The cookie is stored by Claude in your operating system's secure storage and is never sent anywhere except wanderlog.com.",
+  "author": {
+    "name": "shaikhspeare and contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajivatthamaka/wanderlog-mcp"
+  },
+  "homepage": "https://github.com/ajivatthamaka/wanderlog-mcp#readme",
+  "license": "MIT",
+  "keywords": ["wanderlog", "travel", "itinerary", "trip"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "WANDERLOG_COOKIE": "${user_config.wanderlog_cookie}",
+        "WANDERLOG_LANGUAGE": "${user_config.language}",
+        "WANDERLOG_BACKUP_DIR": "${user_config.backup_dir}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "user_config": {
+    "wanderlog_cookie": {
+      "type": "string",
+      "title": "Wanderlog connect.sid cookie",
+      "description": "Value of the connect.sid cookie from wanderlog.com (DevTools → Application → Cookies). Starts with s%3A. Treat it like a password.",
+      "sensitive": true,
+      "required": true
+    },
+    "language": {
+      "type": "string",
+      "title": "Place search language",
+      "description": "Language code for place names and search results, for example en or vi.",
+      "default": "en",
+      "required": false
+    },
+    "backup_dir": {
+      "type": "directory",
+      "title": "Backup folder",
+      "description": "Where trip backups are written before a trip is deleted.",
+      "default": "${DOCUMENTS}/Wanderlog backups",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  }
+}

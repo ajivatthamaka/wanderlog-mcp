@@ -32,6 +32,11 @@ This fork's board starts at upstream 0.3.2 (37 tools). Earlier upstream history 
 - ⏸️ Not verified live: sending invites and removing a collaborator (the test account has no second user, and an invite emails a real person). Test with an address the user picks.
 - ⏸️ Rental car update (`update_car_rental`) — removal works through `wanderlog_remove_booking`.
 
+## ✅ Distribution
+
+- ✅ Claude Desktop extension: `manifest.json` + `npm run pack:mcpb` build `build/wanderlog-mcp.mcpb` (dist + production deps); the cookie is a sensitive `user_config` field kept in the OS secure store instead of plain JSON. README covers this fork's install, since `npx wanderlog-mcp` still fetches upstream 0.3.1.
+- ⏸️ Attach the `.mcpb` to a GitHub release so it can be downloaded without building.
+
 ## ⏸️ Phase F3: P2/P3
 
 - ⏸️ Route optimization (Pro), Google Maps export (Pro), autofill day, add/remove day

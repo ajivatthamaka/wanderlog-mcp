@@ -225,6 +225,32 @@ Wanderlog doesn't have a public API, so wanderlog-mcp authenticates using your b
 
 ### Step 2 — Configure your MCP client
 
+> **This fork vs. npm.** `npx wanderlog-mcp` downloads the upstream npm package (0.3.1, 37 tools). To get this fork's 55 tools, use the Claude Desktop extension or a local build below.
+
+#### Claude Desktop extension (recommended for this fork)
+
+1. Build the bundle (or use one you were given): `npm ci && npm run pack:mcpb` → `build/wanderlog-mcp.mcpb`
+2. In Claude Desktop open **Settings → Extensions**, then drag the `.mcpb` file onto the window (or double-click it)
+3. Click **Install**, paste the `connect.sid` value into **Wanderlog connect.sid cookie**, and enable the extension
+
+Claude Desktop keeps the cookie in your operating system's secure storage (Windows Credential Manager, macOS Keychain) rather than in a plain JSON file, and runs the server with its built-in Node.js. To change the cookie later: **Settings → Extensions → Wanderlog → Configure**.
+
+#### Local build (Claude Code, or Claude Desktop without the extension)
+
+```bash
+git clone https://github.com/ajivatthamaka/wanderlog-mcp.git
+cd wanderlog-mcp
+npm ci && npm run build
+```
+
+Then point your client at `node <clone>/dist/index.js` instead of `npx wanderlog-mcp`. On Windows with Claude Code:
+
+```powershell
+claude mcp add wanderlog --scope user --env WANDERLOG_COOKIE="s%3A...your value here..." -- node C:\path\to\wanderlog-mcp\dist\index.js
+```
+
+In `claude_desktop_config.json` use `"command": "node"` and `"args": ["C:\\path\\to\\wanderlog-mcp\\dist\\index.js"]`.
+
 #### Claude Code
 
 ```bash
