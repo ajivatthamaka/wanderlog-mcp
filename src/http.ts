@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
-import { normalizeCookie, type Config } from "./config.js";
+import { normalizeCookie, parseLanguage, type Config } from "./config.js";
 import { RestClient } from "./transport/rest.js";
 import { ShareDBPool } from "./transport/sharedb.js";
 import { TripCache } from "./cache/trip-cache.js";
@@ -57,6 +57,8 @@ async function getOrCreateContext(cookieRaw: string): Promise<AppContext> {
       userAgent:
         process.env.WANDERLOG_USER_AGENT ??
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      language: parseLanguage(process.env.WANDERLOG_LANGUAGE),
+      backupDir: process.env.WANDERLOG_BACKUP_DIR || undefined,
     };
     const rest = new RestClient(config);
     const pool = new ShareDBPool(config);
@@ -77,25 +79,15 @@ async function getOrCreateContext(cookieRaw: string): Promise<AppContext> {
   }
 }
 
-// --- extract cookie from Authorization header or query param ---
+// --- extract cookie from the Authorization header ---
 
-function extractCookie(req: {
-  headers: Record<string, string | undefined>;
-  url?: string;
-}): string | null {
+function extractCookie(req: { headers: Record<string, string | undefined> }): string | null {
   const auth = req.headers.authorization;
   if (auth) {
     const match = auth.match(/^Bearer\s+(.+)$/i);
     if (match?.[1]) return match[1];
   }
-
-  // Fall back to ?token= query parameter (for clients without Bearer support)
-  if (req.url) {
-    const url = new URL(req.url, "http://localhost");
-    const token = url.searchParams.get("token");
-    if (token) return token;
-  }
-
+  // No ?token= fallback: a cookie in the URL ends up in access logs, proxies and browser history.
   return null;
 }
 
