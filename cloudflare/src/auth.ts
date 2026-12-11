@@ -90,7 +90,7 @@ button{width:100%;padding:.7rem;font-size:1rem;background:#1f6f5c;color:#fff;bor
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Content-Security-Policy":
-        "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+        "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://claude.ai https://claude.com; frame-ancestors 'none'",
       "X-Frame-Options": "DENY",
       "Referrer-Policy": "no-referrer",
     },
