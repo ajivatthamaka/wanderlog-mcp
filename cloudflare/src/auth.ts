@@ -140,7 +140,12 @@ export const authHandler: ExportedHandler<AuthEnv> = {
     }
 
     if (request.method === "GET") {
-      const authRequest = await env.OAUTH_PROVIDER.parseAuthRequest(request);
+      let authRequest: AuthRequest;
+      try {
+        authRequest = await env.OAUTH_PROVIDER.parseAuthRequest(request);
+      } catch {
+        return page(`<h1>Yêu cầu không hợp lệ</h1>`, 400);
+      }
       if (!authRequest.clientId) return page(`<h1>Yêu cầu không hợp lệ</h1>`, 400);
       return form(env, authRequest);
     }
