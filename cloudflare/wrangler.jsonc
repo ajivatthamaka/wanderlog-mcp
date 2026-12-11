@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wanderlog-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [{ "pattern": "wanderlogmcp.dhammago.org", "custom_domain": true }],
+  // The shared code in ../src imports these. Point them at Workers-friendly versions and
+  // at this folder's copies, so the bundle holds one MCP SDK and one zod.
+  "alias": {
+    "ws": "./src/ws-shim.ts",
+    "node:fs": "./src/fs-shim.ts",
+    "@modelcontextprotocol/sdk/server/mcp.js": "./node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js",
+    "zod": "./node_modules/zod/index.js",
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MCP_OBJECT", "class_name": "WanderlogMCP" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WanderlogMCP"] }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "c779c7895d064d30bb8d54c8144dd144" }],
+  "vars": { "WANDERLOG_LANGUAGE": "vi" },
+  // Secrets (set with `wrangler secret put`, never in this file):
+  //   WANDERLOG_COOKIE  the connect.sid cookie from wanderlog.com
+  //   AUTH_PASSWORD     the password for the sign-in page claude.ai opens
+  "observability": { "enabled": true },
+}
