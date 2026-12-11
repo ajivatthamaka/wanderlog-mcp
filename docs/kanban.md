@@ -32,6 +32,11 @@ This fork's board starts at upstream 0.3.2 (37 tools). Earlier upstream history 
 - ⏸️ Not verified live: sending invites and removing a collaborator (the test account has no second user, and an invite emails a real person). Test with an address the user picks.
 - ⏸️ Rental car update (`update_car_rental`) — removal works through `wanderlog_remove_booking`.
 
+## 🚧 Phase F2b: Remote connector
+
+- 🚧 Cloudflare Workers server for claude.ai custom connectors (`cloudflare/`, see `docs/cloudflare-worker.md`): OAuth password sign-in, Durable Object per session, `ws` shim; passed a local wrangler dev run on TEST MCP. Deploy to wanderlogmcp.dhammago.org pending.
+- ⏸️ Durable backups in the cloud (R2), so `wanderlog_delete_trip` can be turned back on there
+
 ## ⏸️ Phase F3: P2/P3
 
 - ⏸️ Route optimization (Pro), Google Maps export (Pro), autofill day, add/remove day
