@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "routes": [{ "pattern": "wanderlogmcp.dhammago.org", "custom_domain": true }],
+  "routes": [{ "pattern": "wanderlog.dhammago.org", "custom_domain": true }],
   // The shared code in ../src imports these. Point them at Workers-friendly versions and
   // at this folder's copies, so the bundle holds one MCP SDK and one zod.
   "alias": {

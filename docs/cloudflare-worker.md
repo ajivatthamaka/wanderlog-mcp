@@ -31,7 +31,7 @@ npx wrangler secret put WANDERLOG_COOKIE  # connect.sid value from wanderlog.com
 npx wrangler secret put AUTH_PASSWORD     # a long random password
 ```
 
-`wrangler.jsonc` serves the Worker on `wanderlogmcp.dhammago.org` (a Custom Domain, which needs
+`wrangler.jsonc` serves the Worker on `wanderlog.dhammago.org` (a Custom Domain, which needs
 the zone in the same Cloudflare account) and on workers.dev.
 
 Then in claude.ai: Settings → Connectors → Add custom connector → `https://<host>/mcp`.

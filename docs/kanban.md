@@ -34,7 +34,7 @@ This fork's board starts at upstream 0.3.2 (37 tools). Earlier upstream history 
 
 ## 🚧 Phase F2b: Remote connector
 
-- 🚧 Cloudflare Workers server for claude.ai custom connectors (`cloudflare/`, see `docs/cloudflare-worker.md`): OAuth password sign-in, Durable Object per session, `ws` shim; passed a local wrangler dev run on TEST MCP. Deploy to wanderlogmcp.dhammago.org pending.
+- 🚧 Cloudflare Workers server for claude.ai custom connectors (`cloudflare/`, see `docs/cloudflare-worker.md`): OAuth password sign-in, Durable Object per session, `ws` shim; passed a local wrangler dev run on TEST MCP. Deploy to wanderlog.dhammago.org pending.
 - ⏸️ Durable backups in the cloud (R2), so `wanderlog_delete_trip` can be turned back on there
 
 ## ⏸️ Phase F3: P2/P3
